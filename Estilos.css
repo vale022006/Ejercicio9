@@ -1,0 +1,115 @@
+/* ------------------------------ */
+/* ESTILOS BASE */
+/* ------------------------------ */
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #eef1f5;
+    display: flex;
+    justify-content: center;
+    padding-top: 60px;
+    color: #222;
+}
+
+.container {
+    background: #fff;
+    padding: 50px 60px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    text-align: center;
+    width: 750px;
+    border: 3px solid #000;
+}
+
+/* ------------------------------ */
+/* TITULO */
+/* ------------------------------ */
+
+.titulo {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.descripcion {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    color: #555;
+}
+
+/* ------------------------------ */
+/* NAV */
+/* ------------------------------ */
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 1.6rem;
+}
+
+.separator {
+    color: #999;
+    font-size: 1.8rem;
+    user-select: none;
+}
+
+.tooltip-container {
+    position: relative;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.tooltip-container:hover {
+    color: #000;
+    font-weight: 600;
+}
+
+/* ------------------------------ */
+/* TOOLTIP */
+/* ------------------------------ */
+
+.tooltip {
+    position: absolute;
+    bottom: 150%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+
+    background: #000;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 14px;
+
+    white-space: nowrap;
+    font-size: 1.2rem;
+
+    opacity: 0;
+    pointer-events: none;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+
+    /* animación */
+    transition: 
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* flechita */
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 14px solid #000;
+}
+
+/* mostrar tooltip */
+.tooltip-container:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0px);
+}
